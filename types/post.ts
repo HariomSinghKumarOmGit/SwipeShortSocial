@@ -17,6 +17,7 @@ export interface Post {
   views?: number | null;
   saves?: number | null;
   engagementScore: number;
+  authorFollowers: number;
   fetchedAt: string;
   postedAt: string;
   ttl: number;

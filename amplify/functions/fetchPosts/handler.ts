@@ -23,6 +23,7 @@ type NormalizedPost = {
   views?: number | null;
   saves?: number | null;
   engagementScore: number;
+  authorFollowers: number;
   fetchedAt: string;
   postedAt: string;
   ttl: number;
@@ -30,6 +31,14 @@ type NormalizedPost = {
 };
 
 const WATCH_LIST: WatchItem[] = [
+  { platform: "twitter", handle: "shobhittt007" },
+  { platform: "twitter", handle: "Byte_Nomadd" },
+  { platform: "twitter", handle: "dharanshi_" },
+  { platform: "twitter", handle: "KarthikNagpuri" },
+  { platform: "twitter", handle: "khushiirl" },
+  { platform: "twitter", handle: "PratikSinhatwt" },
+  { platform: "twitter", handle: "nick_realm_01" },
+  { platform: "twitter", handle: "_Chandan_17" },
   { platform: "twitter", handle: "levelsio" },
   { platform: "twitter", handle: "naval" },
   { platform: "youtube", channelId: "UCnUYZLuoy1rq1aVMwx4aTzw" },
@@ -226,6 +235,18 @@ function normalizeApifyItem(
       return null;
     }
 
+    const ownerObject =
+      item.owner && typeof item.owner === "object"
+        ? (item.owner as Record<string, unknown>)
+        : {};
+
+    const authorFollowers = toInt(
+      item.followersCount ??
+        item.followers ??
+        ownerObject.followersCount ??
+        ownerObject.followers,
+    );
+
     return {
       platform: "instagram",
       author: `@${firstString(item.ownerUsername, item.profileUsername, watchItem.handle)}`,
@@ -247,6 +268,7 @@ function normalizeApifyItem(
         saves,
         views,
       }),
+      authorFollowers,
       fetchedAt,
       postedAt: firstString(item.timestamp, item.createdAt, fetchedAt),
       ttl,
@@ -266,6 +288,15 @@ function normalizeApifyItem(
       return null;
     }
 
+    const authorFollowers = toInt(
+      item.channelSubscriberCount ??
+        item.subscriberCount ??
+        item.subscribers ??
+        (item.channelInfo && typeof item.channelInfo === "object"
+          ? (item.channelInfo as Record<string, unknown>).subscriberCount
+          : 0),
+    );
+
     return {
       platform: "youtube",
       author: firstString(item.channelUrl, watchItem.channelId),
@@ -284,6 +315,7 @@ function normalizeApifyItem(
         shares,
         views,
       }),
+      authorFollowers,
       fetchedAt,
       postedAt: firstString(item.date, item.uploadDate, fetchedAt),
       ttl,
@@ -306,6 +338,13 @@ function normalizeApifyItem(
   if (!originalUrl || !content) {
     return null;
   }
+
+  const authorFollowers = toInt(
+    authorObject.followersCount ??
+      authorObject.followers ??
+      item.followersCount ??
+      item.followers,
+  );
 
   return {
     platform: "twitter",
@@ -340,6 +379,7 @@ function normalizeApifyItem(
       saves,
       views,
     }),
+    authorFollowers,
     fetchedAt,
     postedAt: firstString(item.createdAt, item.created_at, fetchedAt),
     ttl,

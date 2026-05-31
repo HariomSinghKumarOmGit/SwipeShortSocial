@@ -28,6 +28,7 @@ const schema = a
         views: a.integer(),
         saves: a.integer(),
         engagementScore: a.float().required(),
+        authorFollowers: a.integer().default(0),
         fetchedAt: a.datetime().required(),
         postedAt: a.datetime().required(),
         ttl: a.timestamp().required(),

@@ -20,6 +20,7 @@ const postSelection = `
   views
   saves
   engagementScore
+  authorFollowers
   fetchedAt
   postedAt
   ttl

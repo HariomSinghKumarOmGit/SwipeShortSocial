@@ -100,6 +100,7 @@ export default function ApprovedFeed({ onBack }: { onBack: () => void }) {
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-3 text-xs font-bold text-neutral-500">
                     <span>{formatCompactNumber(post.likes)} likes</span>
+                    <span>{formatCompactNumber(post.authorFollowers)} followers</span>
                     <span>{formatDate(post.postedAt)}</span>
                     <a
                       href={post.originalUrl}
@@ -124,6 +125,7 @@ export default function ApprovedFeed({ onBack }: { onBack: () => void }) {
                     <th className="px-4 py-3">Content</th>
                     <th className="px-4 py-3">Score</th>
                     <th className="px-4 py-3">Likes</th>
+                    <th className="px-4 py-3">Followers</th>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3" />
                   </tr>
@@ -151,6 +153,9 @@ export default function ApprovedFeed({ onBack }: { onBack: () => void }) {
                       </td>
                       <td className="px-4 py-3 font-semibold">
                         {formatCompactNumber(post.likes)}
+                      </td>
+                      <td className="px-4 py-3 font-semibold text-neutral-500">
+                        {formatCompactNumber(post.authorFollowers)}
                       </td>
                       <td className="px-4 py-3 text-neutral-500">
                         {formatDate(post.postedAt)}

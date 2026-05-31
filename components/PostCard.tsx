@@ -9,7 +9,7 @@ import {
 import { Check, ExternalLink, X } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import EngagementRow from "@/components/ui/EngagementRow";
-import { relativeTime, scoreClass } from "@/lib/format";
+import { formatCompactNumber, relativeTime, scoreClass } from "@/lib/format";
 import type { Post } from "@/types/post";
 
 type PostCardProps = {
@@ -47,8 +47,15 @@ export default function PostCard({ post, dragX }: PostCardProps) {
             {post.authorName}
           </span>
         </div>
-        <div className="mt-2 truncate text-sm text-neutral-500 dark:text-neutral-400">
-          {post.author} · {relativeTime(post.postedAt)}
+        <div className="mt-2 flex items-center justify-between gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <span className="truncate">
+            {post.author} · {relativeTime(post.postedAt)}
+          </span>
+          {post.authorFollowers !== undefined && post.authorFollowers !== null && (
+            <span className="shrink-0 font-medium">
+              {formatCompactNumber(post.authorFollowers)} followers
+            </span>
+          )}
         </div>
       </header>
 
